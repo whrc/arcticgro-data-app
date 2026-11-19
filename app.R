@@ -96,7 +96,8 @@ ui <- page_navbar(
       tags$link(rel = "preconnect", href = "https://fonts.gstatic.com", crossorigin = NA),
       tags$link(rel = "stylesheet", href = GOOGLE_FONTS_URL),
       tags$link(rel = "stylesheet", href = "site.css"),
-      tags$script(src = "embed.js")
+      tags$script(src = "embed.js"),
+      tags$script(src = "idle.js")
     ),
     div(id = "app-loading", class = "app-loading", role = "status",
         "Loading the ArcticGRO data explorer\u2026")
@@ -330,6 +331,10 @@ ui <- page_navbar(
 # ---- server ------------------------------------------------------------------------
 
 server <- function(input, output, session) {
+  # end the session after 15 minutes without activity (see www/idle.js),
+  # so tabs left open don't keep the app running
+  observeEvent(input$idle_timeout, session$close(), ignoreInit = TRUE)
+
   ds <- get_dataset()   # re-checks Zenodo if the cached copy is older than the check interval
   stations <- ds$stations
 

@@ -124,3 +124,9 @@ html.embedded .navbar-brand { display: none !important; }
 .about-section h5 { font-size: 1rem; font-weight: 600; margin: 1rem 0 0.35rem; }
 .about-table { max-width: 920px; font-size: 0.92rem; margin: 0.5rem 0 1rem; }
 .about-table th { font-weight: 600; color: #3d4a57; }
+
+/* idle pause message (www/idle.js) */
+#idle-overlay{position:fixed;inset:0;z-index:10000;display:flex;align-items:flex-start;justify-content:center;padding-top:120px;background:rgba(15,53,87,.35)}
+#idle-overlay .idle-card{background:#fff;border-radius:12px;padding:24px 28px;max-width:420px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.2)}
+#idle-overlay p{margin:0 0 16px}
+.idle-paused #shiny-disconnected-overlay{display:none}
